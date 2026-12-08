@@ -12,7 +12,7 @@ be sent until it goes below set point + 2 degrees.
 
 
 Temperature sensor 0: Intern
-Temparature sensor 1: Fridge
+Temperature sensor 1: Fridge
 Temperature sensor 2: Fridge Motor
 Temperature sensor 3:
 Temperature sensor 4:

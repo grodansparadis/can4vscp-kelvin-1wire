@@ -26,17 +26,17 @@ Now activating high or low or both in the [control register](http://localhost:30
 
 The [hysteresis](./registers?id=sensor-hysteresis-registers) registers can be used to set a hysteresis value for the alarm. This is the value the temperature must go below or above the set value before the alarm is cleared.
 
-The module can even send events that turn och heatingcontrollers instead of alarm events. Just set bit 5 of the [control register](./registers?id=sensor-control-registers) and CLASS1_CONTROL, Turn ON  will be sent when the low set point is reached (minus hysteresis) and CLASS1_CONTROL, Turn OFF events will be sent when the high setpoint is reached. Setting bit 7 will make theese events continious.
+The module can even send events that turn och heatingcontrollers instead of alarm events. Just set bit 5 of the [control register](./registers?id=sensor-control-registers) and CLASS1_CONTROL, Turn ON  will be sent when the low set point is reached (minus hysteresis) and CLASS1_CONTROL, Turn OFF events will be sent when the high setpoint is reached. Setting bit 7 will make these events continuous.
 
 ## Cooling
 
-If you want to control a cooling system. Just set the cooling bit in the [control register](./registers?id=sensor-control-registers) and the module will send out [CLASS1_CONTROL, Turn ON events](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.control?id=type5) when the high setpoint is reached and [CLASS1_CONTROL, Turn OFF events](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.control?id=type6) when the low setpoint is reached. Setting bit 7 will make theese events continious, and events will be sent out every second.
+If you want to control a cooling system. Just set the cooling bit in the [control register](./registers?id=sensor-control-registers) and the module will send out [CLASS1_CONTROL, Turn ON events](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.control?id=type5) when the high setpoint is reached and [CLASS1_CONTROL, Turn OFF events](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.control?id=type6) when the low setpoint is reached. Setting bit 7 will make these events continuous, and events will be sent out every second.
 
 Typically the sent events are feed to the [decision matrix](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_decision_matrix) of another module (or several) that do the action of turning on or off cooling equipment and thereby creating a self contained control system.
 
 ## Alarm
 
-The module can send alarm events if the temperatur for a sensor goes above or below a set temperature value. When an alarm occurs a bit is set in the alarm register which is located in standard register position 128/0x80. You can read this register to see if the module have sent out any alarm events. When you read the register the alarm bits in the alarm register will be cleared.
+The module can send alarm events if the temperature for a sensor goes above or below a set temperature value. When an alarm occurs a bit is set in the alarm register which is located in standard register position 128/0x80. You can read this register to see if the module have sent out any alarm events. When you read the register the alarm bits in the alarm register will be cleared.
 
   
 [filename](./bottom-copyright.md ':include')

@@ -368,9 +368,9 @@
 // Decision Matrix
 
 
-#define DESCION_MATRIX_ROWS             8       // Number of ros in decision matrix
-#define REG_DESCION_MATRIX              0       // Decision matrix register start offset
-#define DESCION_MATRIX_PAGE             250     // Decision matrix page
+#define DECISION_MATRIX_ROWS             8       // Number of rows in decision matrix
+#define REG_DECISION_MATRIX              0       // Decision matrix register start offset
+#define DECISION_MATRIX_PAGE             250     // Decision matrix page
 
 #define KELVIN1W_ACTION_NOOP            0
 #define KELVIN1W_ACTION_SCAN            1

@@ -330,6 +330,8 @@ const uint16_t reg2eeprom_pg2[] = {
     /* REG2_KELVIN1W_CALIBRATION_TEMP6_LSB       */     VSCP_EEPROM_VSCP_END + 139,
     /* REG2_KELVIN1W_CALIBRATION_TEMP7_MSB       */     VSCP_EEPROM_VSCP_END + 140,
     /* REG2_KELVIN1W_CALIBRATION_TEMP7_LSB       */     VSCP_EEPROM_VSCP_END + 141,
+    /* REG2_KELVIN1W_CALIBRATION_TEMP8_MSB       */     VSCP_EEPROM_VSCP_END + 271, // After the DM
+    /* REG2_KELVIN1W_CALIBRATION_TEMP8_LSB       */     VSCP_EEPROM_VSCP_END + 272,
 };
 
 // This table translates registers in page 3 to EEPROM locations
@@ -647,11 +649,11 @@ void main()
     vscp_check_pstorage();    
     
     // Initialisation of in memory variables
-    OW_MasterResetPulseTime = ( eeprom_read( REG0_KELVIN1W_MASTER_RESET_PULSE_MSB ) << 8 +
-                                    eeprom_read( REG0_KELVIN1W_MASTER_RESET_PULSE_LSB ) );;
+    OW_MasterResetPulseTime = ( ( eeprom_read( reg2eeprom_pg0[ REG0_KELVIN1W_MASTER_RESET_PULSE_MSB ] ) << 8 ) +
+                                    eeprom_read( reg2eeprom_pg0[ REG0_KELVIN1W_MASTER_RESET_PULSE_LSB ] ) );
     OW_PresenceWait = eeprom_read(reg2eeprom_pg0[ REG0_KELVIN1W_PRESENCE_WAIT ]);  
-    OW_PresenceFin = ( eeprom_read( REG0_KELVIN1W_PRESENCE_FIN_MSB ) << 8 ) +
-                        eeprom_read( REG0_KELVIN1W_PRESENCE_FIN_LSB );
+    OW_PresenceFin = ( eeprom_read( reg2eeprom_pg0[ REG0_KELVIN1W_PRESENCE_FIN_MSB ] ) << 8 ) +
+                        eeprom_read( reg2eeprom_pg0[ REG0_KELVIN1W_PRESENCE_FIN_LSB ] );
     OW_MasterBitStart = eeprom_read( reg2eeprom_pg0[ REG0_KELVIN1W_MASTER_BITSTART_DELAY ] );
     OW_DelayBitRead = eeprom_read( reg2eeprom_pg0[ REG0_KELVIN1W_BIT_READ_DELAY ] );
     OW_DelayBitWait = eeprom_read( reg2eeprom_pg0[ REG0_KELVIN1W_BIT_READ_WAIT ] );
@@ -948,6 +950,9 @@ void init_app_eeprom(void)
         eeprom_write( reg2eeprom_pg2[ REG2_KELVIN1W_CALIBRATION_TEMP0_LSB + 2*i ], 0 );
     }
     
+    eeprom_write( reg2eeprom_pg2[ REG2_KELVIN1W_CALIBRATION_TEMP8_MSB ], 0 );
+    eeprom_write( reg2eeprom_pg2[ REG2_KELVIN1W_CALIBRATION_TEMP8_LSB ], 0 );
+    
     eeprom_write( reg2eeprom_pg0[ REG0_KELVIN1W_BCONSTANT0_MSB ], DEFAULT_B_CONSTANT_SENSOR0_MSB );
     eeprom_write( reg2eeprom_pg0[ REG0_KELVIN1W_BCONSTANT0_LSB ], DEFAULT_B_CONSTANT_SENSOR0_LSB );
     
@@ -973,7 +978,7 @@ void init_app_eeprom(void)
     // * * * Decision Matrix * * *
     
     // All elements disabled.
-    for ( i = 0; i<DESCION_MATRIX_ROWS; i++ ) {
+    for ( i = 0; i<DECISION_MATRIX_ROWS; i++ ) {
         for ( j = 0; j < 8; j++ ) {
             eeprom_write( DECISION_MATRIX_EEPROM_START + 8*i + j, 0 );
         }
@@ -1099,12 +1104,12 @@ void doOneSecondWork(void)
     temp = (double)B / log( resistance/Rinf );
     temp -= 273.15; // Convert Kelvin to Celsius
                 
-    //avarage = testadc;
+    //average = testadc;
     /*  https://learn.adafruit.com/thermistor/using-a-thermistor
-    avarage = (1023/avarage) - 1;
-    avarage = 10000 / avarage;      // Resistance of termistor
-    //temp = avarage/10000;           // (R/Ro)
-    temp = 10000/avarage;
+    average = (1023/average) - 1;
+    average = 10000 / average;      // Resistance of thermistor
+    //temp = average/10000;           // (R/Ro)
+    temp = 10000/average;
     temp = log(temp);               // ln(R/Ro)
     temp /= B;                      // 1/B * ln(R/Ro)
     temp += 1.0 / (25 + 273.15);    // + (1/To)
@@ -1112,8 +1117,8 @@ void doOneSecondWork(void)
     temp -= 273.15;
     */
     arrayTemp[ 8 ] = ( arrayTemp[ 8 ] + temp + 
-            ( reg2eeprom_pg2[ REG2_KELVIN1W_CALIBRATION_TEMP8_MSB ] << 8 +
-              reg2eeprom_pg2[ REG2_KELVIN1W_CALIBRATION_TEMP8_LSB ] )/100 ) / 2;
+            (int16_t)( ( eeprom_read( reg2eeprom_pg2[ REG2_KELVIN1W_CALIBRATION_TEMP8_MSB ] ) << 8 ) |
+                         eeprom_read( reg2eeprom_pg2[ REG2_KELVIN1W_CALIBRATION_TEMP8_LSB ] ) ) / 100.0 ) / 2;
             
     //*********************************************************************
     // Check if this is the lowest temperature ever
@@ -1618,7 +1623,7 @@ void handle_sync(void)
 
 uint8_t vscp_readAppReg(unsigned char reg)
 {
-    uint8_t rv;
+    uint8_t rv = 0;     // Unused registers read 0
 
     if ( 0 == vscp_page_select ) {
 
@@ -1656,7 +1661,7 @@ uint8_t vscp_readAppReg(unsigned char reg)
     }
     else if (250 == vscp_page_select) {
         
-        if ( reg < ( REG_DESCION_MATRIX + 8*DESCION_MATRIX_ROWS ) ) {
+        if ( reg < ( REG_DECISION_MATRIX + 8*DECISION_MATRIX_ROWS ) ) {
             rv = eeprom_read( DECISION_MATRIX_EEPROM_START + reg );
         }
         
@@ -1689,8 +1694,8 @@ uint8_t vscp_writeAppReg(unsigned char reg, unsigned char val)
         }
         else if ( reg == REG0_KELVIN1W_MASTER_RESET_PULSE_LSB ) {
             eeprom_write(reg2eeprom_pg0[ reg ], val);
-            OW_MasterResetPulseTime = ( eeprom_read( REG0_KELVIN1W_MASTER_RESET_PULSE_MSB ) << 8 +
-                                        eeprom_read( REG0_KELVIN1W_MASTER_RESET_PULSE_LSB ) );
+            OW_MasterResetPulseTime = ( ( eeprom_read( reg2eeprom_pg0[ REG0_KELVIN1W_MASTER_RESET_PULSE_MSB ] ) << 8 ) +
+                                        eeprom_read( reg2eeprom_pg0[ REG0_KELVIN1W_MASTER_RESET_PULSE_LSB ] ) );
             rv = eeprom_read(reg2eeprom_pg0[ reg ]);
         }
         else if ( reg == REG0_KELVIN1W_PRESENCE_WAIT ) {
@@ -1703,8 +1708,8 @@ uint8_t vscp_writeAppReg(unsigned char reg, unsigned char val)
         }
         else if ( reg == REG0_KELVIN1W_PRESENCE_FIN_LSB ) {
             eeprom_write(reg2eeprom_pg0[ reg ], val);
-            OW_PresenceFin = ( eeprom_read( REG0_KELVIN1W_PRESENCE_FIN_MSB ) << 8 ) +
-                                        eeprom_read( REG0_KELVIN1W_PRESENCE_FIN_LSB );
+            OW_PresenceFin = ( eeprom_read( reg2eeprom_pg0[ REG0_KELVIN1W_PRESENCE_FIN_MSB ] ) << 8 ) +
+                                        eeprom_read( reg2eeprom_pg0[ REG0_KELVIN1W_PRESENCE_FIN_LSB ] );
             rv = eeprom_read(reg2eeprom_pg0[ reg ]);
         }
         else if ( reg == REG0_KELVIN1W_MASTER_BITSTART_DELAY ) {
@@ -1752,7 +1757,7 @@ uint8_t vscp_writeAppReg(unsigned char reg, unsigned char val)
     }
     else if ( 250 == vscp_page_select ) {
         
-        if ( reg < (REG_DESCION_MATRIX + 8 * DESCION_MATRIX_ROWS  ) ) {
+        if ( reg < (REG_DECISION_MATRIX + 8 * DECISION_MATRIX_ROWS  ) ) {
             eeprom_write( DECISION_MATRIX_EEPROM_START + reg, val );
             calculateSetFilterMask();  // Calculate new hardware filter
             rv = eeprom_read( DECISION_MATRIX_EEPROM_START + reg );
@@ -2072,12 +2077,12 @@ uint8_t vscp_getBufferSize(void)
 
 void vscp_getMatrixInfo(char *pData)
 {
-    pData[ 0 ] = DESCION_MATRIX_ROWS;  // Number of matrix rows
-    pData[ 1 ] = REG_DESCION_MATRIX;   // Matrix start offset
+    pData[ 0 ] = DECISION_MATRIX_ROWS;  // Number of matrix rows
+    pData[ 1 ] = REG_DECISION_MATRIX;   // Matrix start offset
     pData[ 2 ] = 0;                    // Matrix start page
-    pData[ 3 ] = DESCION_MATRIX_PAGE;
+    pData[ 3 ] = DECISION_MATRIX_PAGE;
     pData[ 4 ] = 0;                    // Matrix end page
-    pData[ 5 ] = DESCION_MATRIX_PAGE;
+    pData[ 5 ] = DECISION_MATRIX_PAGE;
     pData[ 6 ] = 0;
 }
 
@@ -2100,10 +2105,10 @@ void doDM(void)
     // Don't deal with the protocol functionality
     if ( VSCP_CLASS1_PROTOCOL == vscp_imsg.vscp_class ) return;
 
-    for (i = 0; i<DESCION_MATRIX_ROWS; i++) {
+    for (i = 0; i<DECISION_MATRIX_ROWS; i++) {
 
         // Get DM flags for this row
-        dmflags = eeprom_read( DECISION_MATRIX_EEPROM_START + (8 * i) );
+        dmflags = eeprom_read( DECISION_MATRIX_EEPROM_START + (8 * i) + VSCP_DM_POS_FLAGS );
 
         // Is the DM row enabled?
         if ( dmflags & VSCP_DM_FLAG_ENABLED ) {
@@ -2290,7 +2295,7 @@ void vscp_getEmbeddedMdfInfo(void)
 
 uint8_t vscp_getRegisterPagesUsed(void)
 {
-    return 1;
+    return 5;   // Pages 0, 1, 2, 3 and the decision matrix on page 250
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -2516,7 +2521,10 @@ int8_t getCANFrame(uint32_t *pid, uint8_t *pdlc, uint8_t *pdata)
 void calculateSetFilterMask( void )
 {
     uint8_t i,j;
-    uint8_t lastOID;
+    uint8_t flags;
+    uint8_t lastOID = 0;
+    uint8_t currentOID;
+    BOOL haveLastOID = FALSE;
     uint32_t rowmask;
     uint32_t rowfilter;
 
@@ -2525,94 +2533,71 @@ void calculateSetFilterMask( void )
     uint32_t filter = 0x00000000;
 
     // Go through all DM rows
-    for ( i=0; i<DESCION_MATRIX_ROWS; i++ ) {
+    for ( i=0; i < DECISION_MATRIX_ROWS; i++ ) {
+
+        flags = eeprom_read( DECISION_MATRIX_EEPROM_START + 8*i + VSCP_DM_POS_FLAGS );
 
         // No need to check not active DM rows
-        if ( eeprom_read( VSCP_EEPROM_VSCP_END + 8*i + VSCP_DM_POS_FLAGS ) & VSCP_DM_FLAG_ENABLED ) {
+        if ( !( flags & VSCP_DM_FLAG_ENABLED ) ) continue;
 
-            // build the mask
-            // ==============
-            // We receive
-            //  - all priorities
-            //  - hardcoded and not hardcoded
-            //  - from all nodes
+        // build the mask
+        // ==============
+        // We receive
+        //  - all priorities
+        //  - hardcoded and not hardcoded
+        //  - from all nodes
 
-            rowmask =
-                    // Bit 9 of class mask
-                    ( (uint32_t)( eeprom_read( VSCP_EEPROM_VSCP_END + 8*i + VSCP_DM_POS_FLAGS ) & VSCP_DM_FLAG_CLASS_MASK ) << 23 ) |
-                    // Rest of class mask
-                    ( (uint32_t)eeprom_read( VSCP_EEPROM_VSCP_END + 8*i + VSCP_DM_POS_CLASSMASK ) << 16 ) |
-                    // Type mask
-                    ( (uint32_t)eeprom_read( VSCP_EEPROM_VSCP_END + 8*i + VSCP_DM_POS_TYPEMASK ) << 8 ) |
-                    // Hardcoded bit
-                    //( ( eeprom_read( VSCP_EEPROM_VSCP_END + 8*i + VSCP_DM_POS_FLAGS ) & VSCP_DM_FLAG_HARDCODED ) << 20 ) |   
-					// OID  - handle later
-					0xff;
-                    
+        rowmask =
+                // Bit 9 of class mask
+                ( (uint32_t)( flags & VSCP_DM_FLAG_CLASS_MASK ) << 23 ) |
+                // Rest of class mask
+                ( (uint32_t)eeprom_read( DECISION_MATRIX_EEPROM_START + 8*i + VSCP_DM_POS_CLASSMASK ) << 16 ) |
+                // Type mask
+                ( (uint32_t)eeprom_read( DECISION_MATRIX_EEPROM_START + 8*i + VSCP_DM_POS_TYPEMASK ) << 8 ) |
+                // OID  - handle later
+                0xff;
 
-            // build the filter
-            // ================
+        // build the filter
+        // ================
 
-            rowfilter =
-                    // Bit 9 of class filter
-                    ( (uint32_t)( eeprom_read( VSCP_EEPROM_VSCP_END + 8*i + VSCP_DM_POS_FLAGS ) & VSCP_DM_FLAG_CLASS_FILTER ) << 24 ) |
-                    // Rest of class filter
-                    ( (uint32_t)eeprom_read( VSCP_EEPROM_VSCP_END + 8*i + VSCP_DM_POS_CLASSFILTER ) << 16 ) |
-                    // Type filter
-                    ( (uint32_t)eeprom_read( VSCP_EEPROM_VSCP_END + 8*i + VSCP_DM_POS_TYPEFILTER ) << 8 ) |
-                    // OID Mask cleared if not same OID for all or one or more
-                    // rows don't have OID check flag set.
-                    eeprom_read( VSCP_EEPROM_VSCP_END + 8*i );
+        rowfilter =
+                // Bit 9 of class filter
+                ( (uint32_t)( flags & VSCP_DM_FLAG_CLASS_FILTER ) << 24 ) |
+                // Rest of class filter
+                ( (uint32_t)eeprom_read( DECISION_MATRIX_EEPROM_START + 8*i + VSCP_DM_POS_CLASSFILTER ) << 16 ) |
+                // Type filter
+                ( (uint32_t)eeprom_read( DECISION_MATRIX_EEPROM_START + 8*i + VSCP_DM_POS_TYPEFILTER ) << 8 ) |
+                // OID
+                eeprom_read( DECISION_MATRIX_EEPROM_START + 8*i + VSCP_DM_POS_OADDR );
 
-            if ( 0 == i ) filter = rowfilter;   // Hack for first iteration loop
+        if ( !haveLastOID ) filter = rowfilter;   // First enabled row
 
-            // Form the mask - if one mask have a don't care (0)
-            // the final mask should also have a don't care on that position
-            mask &= rowmask;
+        // Form the mask - if one mask have a don't care (0)
+        // the final mask should also have a don't care on that position
+        mask &= rowmask;
 
-            // Check the calculated filter and the current
-            // filter to see if the bits are the same. If they
-            // are not then clear the mask at that position
-            for ( j=0; j<32; j++ ) {
-                // If two bits are different we clear the mask bit
-                if ( ( ( filter >> j ) & 1 ) != ( ( rowfilter >> j ) & 1 ) ) {
-                    mask &= ~(1<<j);
-                }
+        // If two bits are different we clear the mask bit
+        for ( j=0; j<32; j++ ) {
+            if ( ( ( filter >> j ) & 1 ) != ( ( rowfilter >> j ) & 1 ) ) {
+                mask &= ~( 1UL << j );
             }
-
-            // Form the filter
-            // if two bits are not the same they will be zero
-            // All zeros will be zero
-            // All ones will be one
-            filter &= rowfilter;
-
-            // Not check OID?
-            if ( !eeprom_read( VSCP_EEPROM_VSCP_END + 8*i + VSCP_DM_POS_FLAGS ) & VSCP_DM_FLAG_CHECK_OADDR ) {
-                // No should not be checked for this position
-                // This mean that we can't filter on a specific OID
-                // so mask must be a don't care
-                mask &= ~0xff;
-            }
-
-            if ( i ) {
-                // If the current OID is different than the previous
-                // we accept all
-                for (j = 0; j < 8; j++) {
-                    if ((lastOID >> i & 1)
-                            != (eeprom_read(VSCP_EEPROM_VSCP_END + 8*i ) >> i & 1)) {
-                        mask &= (1 << i);
-                    }
-                }
-
-                lastOID = eeprom_read(VSCP_EEPROM_VSCP_END + 8*i );
-
-            } 
-            else {
-                // First round we just store the OID
-                lastOID = eeprom_read(VSCP_EEPROM_VSCP_END + 8*i );
-            }
-
         }
+
+        // Form the filter
+        filter &= rowfilter;
+
+        // OID not checked for this row: OID is a don't care
+        if ( !( flags & VSCP_DM_FLAG_CHECK_OADDR ) ) {
+            mask &= ~0xffUL;
+        }
+
+        // Rows with different OID: OID is a don't care
+        currentOID = eeprom_read( DECISION_MATRIX_EEPROM_START + 8*i + VSCP_DM_POS_OADDR );
+        if ( haveLastOID && ( lastOID != currentOID ) ) {
+            mask &= ~0xffUL;
+        }
+        lastOID = currentOID;
+        haveLastOID = TRUE;
     }
     
     // Must be in Config mode to change settings.
@@ -2626,5 +2611,4 @@ void calculateSetFilterMask( void )
 
     // Return to Normal mode to communicate.
     ECANSetOperationMode( ECAN_OP_MODE_NORMAL );
-  
 }

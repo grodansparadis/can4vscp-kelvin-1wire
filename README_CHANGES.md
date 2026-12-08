@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Fixed firmware bugs: temperature 8 calibration registers outside the EEPROM table (writes went to ROM codes), calibration used EEPROM addresses as values, reset pulse/presence registers read from raw register numbers with wrong operator precedence, decision matrix flags read from the originating address byte, unused registers read uninitialised data, register pages used reported as 1, decision-matrix CAN filter read from the wrong EEPROM and built wrongly.
+- Corrected spelling in documentation, MDF and comments, the CAN4VSCP bus name and mailto links.
 - Updated license to CERN (af3c6ac)
 - Changed license to MIT (302c5ff)
 - Updated docs (6ce9bd3)

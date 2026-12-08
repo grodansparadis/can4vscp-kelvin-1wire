@@ -9,7 +9,7 @@
     <changed>2020-05-15</changed>
     <description lang="en">
         This module can report temperature from up to eight temperature sensors plus show tempertature for one sensor
-        that is located localy on board.
+        that is located locally on board.
     </description>
     <infourl>http://www.grodansparadis.com/kelvin1w/index.html</infourl>
     <buffersize>8</buffersize>
@@ -4079,43 +4079,43 @@
             <data offset="1" >
                 <name lang="en">Temperature byte 1</name>
                 <description lang="en">
-                    Byte 1 of temperature string. The sting can be 1-7 bytes
+                    Byte 1 of temperature string. The string can be 1-7 bytes
                 </description>      
             </data>
             <data offset="2" optional="true" >
                 <name lang="en">Temperature byte 2</name>
                 <description lang="en">
-                    Byte 2 of temperature string. The sting can be 1-7 bytes
+                    Byte 2 of temperature string. The string can be 1-7 bytes
                 </description>      
             </data>
             <data offset="3" optional="true" >
                 <name lang="en">Temperature byte 3</name>
                 <description lang="en">
-                    Byte 3 of temperature string. The sting can be 1-7 bytes
+                    Byte 3 of temperature string. The string can be 1-7 bytes
                 </description>      
             </data>
             <data offset="4" optional="true" >
                 <name lang="en">Temperature byte 4</name>
                 <description lang="en">
-                    Byte 4 of temperature string. The sting can be 1-7 bytes
+                    Byte 4 of temperature string. The string can be 1-7 bytes
                 </description>      	
             </data>
             <data offset="5" optional="true" >
                 <name lang="en">Temperature byte 5</name>
                 <description lang="en">
-                    Byte 5 of temperature string. The sting can be 1-7 bytes
+                    Byte 5 of temperature string. The string can be 1-7 bytes
                 </description>    
             </data>
             <data offset="6" optional="true" >
                 <name lang="en">Temperature byte 6</name>
                 <description lang="en">
-                    Byte 6 of temperature string. The sting can be 1-7 bytes
+                    Byte 6 of temperature string. The string can be 1-7 bytes
                 </description>      	
             </data>
             <data offset="7" optional="true" >
                 <name lang="en">Temperature byte 7</name>
                 <description lang="en">
-                    Byte 7 of temperature string. The sting can be 1-7 bytes
+                    Byte 7 of temperature string. The string can be 1-7 bytes
                 </description> 
             </data>
         </event>
@@ -4402,44 +4402,44 @@
             <param>                         
                 <name lang="en">Temperature sensor select bit-array</name> 
                 <description lang="en">
-                    Set bit 1 to clear absolut high temperature for sensor  0, 
-                    bit 2 to clear absolut high temperature for sensor 1 and so on.\n 
+                    Set bit 1 to clear absolute high temperature for sensor  0, 
+                    bit 2 to clear absolute high temperature for sensor 1 and so on.\n 
                     Several bits can be selected at the same time.             
                 </description>
                 <bit pos="0" width="1" default="0" >
                     <name lang="en">ClearAbsolutHighSensor0</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut high value for temperature for sensor 0.
+                        Set this bit to one to clear absolute high value for temperature for sensor 0.
                     </description>
                 </bit>
                 <bit pos="1" width="1" default="0" >
                     <name lang="en">ClearAbsolutHighSensor1</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut high value for temperature for sensor 1.
+                        Set this bit to one to clear absolute high value for temperature for sensor 1.
                     </description>
                 </bit>
                 <bit pos="2" width="1" default="0" >
                     <name lang="en">ClearAbsolutHighSensor2</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut high value for temperature for sensor 2.
+                        Set this bit to one to clear absolute high value for temperature for sensor 2.
                     </description>
                 </bit>
                 <bit pos="3" width="1" default="0" >
                     <name lang="en">ClearAbsolutHighSensor3</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut high value for temperature for sensor 3.
+                        Set this bit to one to clear absolute high value for temperature for sensor 3.
                     </description>
                 </bit>
                 <bit pos="4" width="1" default="0" >
                     <name lang="en">ClearAbsolutHighSensor4</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut high value for temperature for sensor 4.
+                        Set this bit to one to clear absolute high value for temperature for sensor 4.
                     </description>
                 </bit>
                 <bit pos="5" width="1" default="0" >
                     <name lang="en">ClearAbsolutHighSensor5</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut high value for temperature for sensor 5.
+                        Set this bit to one to clear absolute high value for temperature for sensor 5.
                     </description>
                 </bit>
                 <bit pos="6" width="1" default="0" >
@@ -4451,7 +4451,7 @@
                 <bit pos="7" width="1" default="0" >
                     <name lang="en">ClearAbsolutHighSensor7</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut high value for temperature for sensor 7.
+                        Set this bit to one to clear absolute high value for temperature for sensor 7.
                     </description>
                 </bit>
             </param>
@@ -4465,56 +4465,56 @@
             <param>                         
                 <name lang="en">Temperature sensor select bit-array</name> 
                 <description lang="en">
-                    Set bit 1 to clear absolut low temperature for sensor  0, 
-                    bit 2 to clear absolut low temperature for sensor 1 and so on.\n 
+                    Set bit 1 to clear absolute low temperature for sensor  0, 
+                    bit 2 to clear absolute low temperature for sensor 1 and so on.\n 
                     Several bits can be selected at the same time.             
                 </description>
                 <bit pos="0" width="1" default="0" >
                     <name lang="en">ClearAbsolutLowSensor0</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut low value for temperature for sensor 0.
+                        Set this bit to one to clear absolute low value for temperature for sensor 0.
                     </description>
                 </bit>
                 <bit pos="1" width="1" default="0" >
                     <name lang="en">ClearAbsolutLowSensor1</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut low value for temperature for sensor 1.
+                        Set this bit to one to clear absolute low value for temperature for sensor 1.
                     </description>
                 </bit>
                 <bit pos="2" width="1" default="0" >
                     <name lang="en">ClearAbsolutLowSensor2</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut low value for temperature for sensor 2.
+                        Set this bit to one to clear absolute low value for temperature for sensor 2.
                     </description>
                 </bit>
                 <bit pos="3" width="1" default="0" >
                     <name lang="en">ClearAbsolutLowSensor3</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut low value for temperature for sensor 3.
+                        Set this bit to one to clear absolute low value for temperature for sensor 3.
                     </description>
                 </bit>
                 <bit pos="4" width="1" default="0" >
                     <name lang="en">ClearAbsolutLowSensor4</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut low value for temperature for sensor 4.
+                        Set this bit to one to clear absolute low value for temperature for sensor 4.
                     </description>
                 </bit>
                 <bit pos="5" width="1" default="0" >
                     <name lang="en">ClearAbsolutLowSensor5</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut low value for temperature for sensor 5.
+                        Set this bit to one to clear absolute low value for temperature for sensor 5.
                     </description>
                 </bit>
                 <bit pos="6" width="1" default="0" >
                     <name lang="en">ClearAbsolutLowSensor6</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut low value for temperature for sensor 5.
+                        Set this bit to one to clear absolute low value for temperature for sensor 5.
                     </description>
                 </bit>
                 <bit pos="7" width="1" default="0" >
                     <name lang="en">ClearAbsolutLowSensor7</name> 
                     <description lang="en">
-                        Set this bit to one to clear absolut low value for temperature for sensor 7.
+                        Set this bit to one to clear absolute low value for temperature for sensor 7.
                     </description>
                 </bit>
             </param>

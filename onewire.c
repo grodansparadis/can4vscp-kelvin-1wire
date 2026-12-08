@@ -40,7 +40,7 @@
 #include "vscp_compiler.h"
 #include "vscp_projdefs.h"
 
-#define _XTAL_FREQ 40000000 // Fro delay functions
+#define _XTAL_FREQ 40000000 // For delay functions
 
 #include <xc.h>
 #include <stdio.h>
