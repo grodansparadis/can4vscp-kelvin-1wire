@@ -37,12 +37,13 @@
  ******************************************************************************/
 
 
-#include "vscp_compiler.h"
-#include "vscp_projdefs.h"
+#include "vscp-compiler.h"
+#include "vscp-projdefs.h"
 
 #define _XTAL_FREQ 40000000 // For delay functions
 
 #include <xc.h>
+#include "xc8-compat.h"
 #include <stdio.h>
 #include <float.h>
 #include <math.h>

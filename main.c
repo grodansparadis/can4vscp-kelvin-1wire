@@ -23,8 +23,8 @@
  */
 
 
-#include "vscp_compiler.h"
-#include "vscp_projdefs.h"
+#include "vscp-compiler.h"
+#include "vscp-projdefs.h"
 
 #define _XTAL_FREQ 40000000 // For delay functions
 
@@ -71,7 +71,7 @@
 
 #endif
 
-#else if defined(_18F25K80) || defined(_18F26K80) || defined(_18F45K80) || defined(_18F46K80) || defined(_18F65K80) || defined(_18F66K80)
+#elif defined(_18F25K80) || defined(_18F26K80) || defined(_18F45K80) || defined(_18F46K80) || defined(_18F65K80) || defined(_18F66K80)
 
 
 // CONFIG1L
@@ -108,16 +108,15 @@
 #endif
 
 #include <xc.h>
-#include <timers.h>
-#include <adc.h>
+#include "xc8-compat.h"     // Replaces plib (timers, ADC, EEPROM)
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
 #include <inttypes.h>
 #include <ECAN.h>
 #include <vscp-firmware.h>
-#include <vscp_class.h>
-#include <vscp_type.h>
+#include <vscp-class.h>
+#include <vscp-type.h>
 #include "main.h" 
 #include "version.h"
 #include "onewire.h"
@@ -412,7 +411,9 @@ const uint16_t reg2eeprom_pg3[] = {
 //      	- Services GP3 Pin Change
 //////////////////////////////////////////////////////////////////////////////
 
-void interrupt low_priority interrupt_at_low_vector( void )
+// Interrupt priorities are not enabled (IPEN = 0), so every interrupt goes
+// to the high priority vector (0x08, 0x808 behind the bootloader).
+void __interrupt(high_priority) interrupt_at_low_vector( void )
 {
     // Check timer
     if (INTCONbits.TMR0IF) { // If A Timer0 Interrupt, Then
@@ -821,7 +822,7 @@ void init()
                 ADC_CH0 & ADC_INT_ON & ADC_11ANA &
                     ADC_VREFPLUS_VDD & ADC_VREFMINUS_VSS,
                 15 );
-#else if defined(_18F25K80) || defined(_18F26K80) || defined(_18F45K80) || defined(_18F46K80) || defined(_18F65K80) || defined(_18F66K80)
+#elif defined(_18F25K80) || defined(_18F26K80) || defined(_18F45K80) || defined(_18F46K80) || defined(_18F65K80) || defined(_18F66K80)
         
     // Disable comparators
     CM1CON = 0x00;
