@@ -23,7 +23,7 @@ Remember that there should be `at least two` CAN4VSCP (or other CAN device set t
 
 # Connecting temperature sensor(s)
 
-![](./docs/images/thermistor.jpg)
+![](./images/thermistor.jpg)
 
 To just test that communication works you don't need to install any external temperature sensors. You can work with the internal sensor. By default it will send the board temperature in degrees Celsius every 30 seconds. You can view VSCP traffic on the CAN4VSCP bus with all CAN tools set to 125kbit/s but (VSCP Works+)(https://grodansparadis.github.io/vscp-works-qt/#/) makes handling, configuring, diagnosing VSCP stuff a lot more easy. So this may be the time to get to know this piece of software that works on both Linux and Window.
 
@@ -31,7 +31,7 @@ The internal temperature sensor does not show the room temperature, it is heated
 
 Eventually you probably want to connect external temperature sensors to the module. You can connect any 10 Kohm NTC temperature sensor (thermistor) to the Kelvin NTC10K module. It helps if you know the β value of it for the temperature range you want to work in. You can get sensors and sensors on cables of different length from most electronics suppliers.
 
-A maximum of five external NTC sensor can be connected to the Kelvin NTC10KA module. It is recommended to use NTC thermistors with 10K @ 25 °C types for best result. There are sensors available for all kinds of temperature measurement needs. As noted above you need the β constant value from the sensors datasheet or to be able to use it with the Kelvin NTC10KA module.You set this value in the [β-register for the sensor](./registers?id=%ce%b2-constant-registers).
+A maximum of five external NTC sensor can be connected to the Kelvin NTC10KA module. It is recommended to use NTC thermistors with 10K @ 25 °C types for best result. There are sensors available for all kinds of temperature measurement needs. As noted above you need the β constant value from the sensors datasheet or to be able to use it with the Kelvin NTC10KA module.You set this value in the [β-register for the sensor](https://grodansparadis.github.io/can4vscp-kelvin-ntc10k/#/./registers?id=%ce%b2-constant-registers).
 
 The main advantage for a NTC sensor is that it is low cost and still is both fast and gives good readings. You can get it from anywhere and you can get it in any type and dimension. NTC resistor is also not sensitive to cable length. Using a CAT-5e cable (4 pairs with AWG 24) we will experience something like 9.38 ohms/100m which will not effect a 10K NTC thermistor that much.
 
@@ -39,7 +39,7 @@ Connect the thermistor to the Kelvin NTC10KA by connecting one end of it to +5VD
 
 ===== To measure temperature =====
 
-![](./docs/images/tempdiff.jpg)
+![](./images/tempdiff.jpg)
 
 If you want to measure a temperature, for a room for example, you will soon realize that temperature measurements has more to it then just hook up a sensor and measure the temperature. Look at the picture above.
 

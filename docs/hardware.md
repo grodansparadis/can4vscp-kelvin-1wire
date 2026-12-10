@@ -2,7 +2,7 @@
 
 ## Most current information
 
-You can find the most current information about the Beijing module at <br>[http://www.grodansparadis.com/beijing/beijing.html](http://www.grodansparadis.com/beijing/beijing.html). On the site you can also find links to the latest firmware, drivers and schematics etc for its use.
+You can find the most current information about the Kelvin 1-wire module at <br>[https://github.com/grodansparadis/can4vscp-kelvin-1wire](https://github.com/grodansparadis/can4vscp-kelvin-1wire). On the site you can also find links to the latest firmware, drivers and schematics etc for its use.
 
 ## The raw facts
 
@@ -128,7 +128,7 @@ The LED is used to indicate the status of the module. It will light steady when 
 | LED | Description |
 | --- | --- |
 | Steady | No error. Firmware running. |
-| Blinking | Module is going through the [nickname discovery process](http://www.vscp.org/docs/vscpspec/doku.php?id=vscp_level_i_specifics#address_or_nickname_assignment_for_level_i_nodes). |
+| Blinking | Module is going through the [nickname discovery process](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_level_i_specifics?id=address-or-nickname-assignment). |
 
 ### CAN
 
@@ -144,6 +144,6 @@ CAN is known to be robust and is there for used in vehicles and in the industry.
 
 <center>
 <b>Paradise of the Frog AB</b> Brattbergavägen 17, 820 50 LOS, SWEDEN<br />
-<b>email:</b> <a href="info@grodansparadis.com">info@paradiseofthefrog.com</a> <b>phone:</b> +46 (0)8 40011835<br />
-<b>web:</b> <a href="http://www.grodansparadis.com">http://www.paradiseofthefrog.com</a><br>
+<b>email:</b> <a href="mailto:info@grodansparadis.com">info@grodansparadis.com</a> <b>phone:</b> +46 (0)8 40011835<br />
+<b>web:</b> <a href="http://www.grodansparadis.com">http://www.grodansparadis.com</a><br>
 </center>

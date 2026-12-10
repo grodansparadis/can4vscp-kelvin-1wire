@@ -2,7 +2,7 @@
 
 # Decision Matrix
 
-The full functionality of the decision matrix is explained [in the specification](http://www.vscp.org/docs/vscpspec/doku.php?id=decision_matrix).
+The full functionality of the decision matrix is explained [in the specification](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_decision_matrix).
 
 The module have a decision matrix consisting of eight entries. This matrix can be used to control the scanning of channels. Possible actions are listed in the table below.
 
@@ -26,6 +26,6 @@ The bit arrays have a bit for each channel. So 1 (0x0001) is channel 0 and 2 (0b
 
 <center>
 <b>Paradise of the Frog AB</b> Brattbergavägen 17, 820 50 LOS, SWEDEN<br />
-<b>email:</b> <a href="info@grodansparadis.com">info@paradiseofthefrog.com</a> <b>phone:</b> +46 (0)8 40011835<br />
-<b>web:</b> <a href="http://www.grodansparadis.com">http://www.paradiseofthefrog.com</a><br>
+<b>email:</b> <a href="mailto:info@grodansparadis.com">info@grodansparadis.com</a> <b>phone:</b> +46 (0)8 40011835<br />
+<b>web:</b> <a href="http://www.grodansparadis.com">http://www.grodansparadis.com</a><br>
 </center>

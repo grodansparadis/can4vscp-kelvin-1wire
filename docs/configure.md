@@ -14,7 +14,7 @@ If you feel a sensor is off you can calibrate it with the [Sensor calibration re
 
 ## Zones and sub zones
 
-Zones and sub zones are used to group things together. Normally you don't address events to a certain receiver in VSCP ([CLASS1.PROTOCOL](http://www.vscp.org/docs/vscpspec/doku.php?id=class1.protocol) being the exception that prove this rule). Instead you report/send things to a group of modules defined by a zone and a sub zone. The sender have no knowledge of how many units this zone/sub zone consist of. Well it does not even care.
+Zones and sub zones are used to group things together. Normally you don't address events to a certain receiver in VSCP ([CLASS1.PROTOCOL](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.protocol) being the exception that prove this rule). Instead you report/send things to a group of modules defined by a zone and a sub zone. The sender have no knowledge of how many units this zone/sub zone consist of. Well it does not even care.
 
 Zone and sub zone for the module can be set in register [module zone registers](registers.md?id=module-zone-registers). But more useful than the module zone sub zone is the zone information for each individual sensor that is available in the [sensor zone registers](registers.md?id=sensor-zone-registers). Here you can specify the zone/sub zone units you think is interested in this event. You can also set them both (or one of them) to 0xff meaning all zones or all sub zones.
 
@@ -46,13 +46,13 @@ It is possible to have continuous alarms events sent by setting bit 7 in the [se
 
 ## Controlling things
 
-Instead of alarms [CLASS1.CONTROL, Type=5, TurnOn events](http://www.vscp.org/docs/vscpspec/doku.php?id=class1.control#type_5_0x05_turnon) and [CLASS1.CONTROL, Type=6, TurnOn](http://www.vscp.org/docs/vscpspec/doku.php?id=class1.control#type_6_0x06_turnoff) events can be sent.  This functionality is activated by setting **bit 5** in the [control register](http://www.grodansparadis.com/kelvinntc10k/manual/doku.php?id=registers#description_of_control_register_bits).
+Instead of alarms [CLASS1.CONTROL, Type=5, TurnOn events](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.control?id=type5) and [CLASS1.CONTROL, Type=6, TurnOn](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.control?id=type6) events can be sent.  This functionality is activated by setting **bit 5** in the [control register](registers.md?id=sensor-control-registers).
 
 Another bit, bit 6, in the control register decides when the TurnOff/TurnOn events are sent. If set to zero TurnOff is sent when the high point is reached and TurnOn when the low point is reached. Suitable for control of a heating system for example. If the bit is set the TurnOn event is sent at the high set point and the TurnOff is sent on the low set point. Suitable for a cooling system.
 
 ![](media/limits.png ':size=400')
 
-The picture shows a real world example where a Kelvin NTC10K module measures temperature in a fridge which have its compressor controlled by a [Paris relay module](http://www.grodansparadis.com/paris/paris.html). The Paris [decision matrix](http://www.vscp.org/docs/vscpspec/doku.php?id=decision_matrix) is programmed to turn on the compressor when TurnOn events is received from the the zone/subzone programmed into the Kelvin NTC10K module sensor that measure the fridge temperature.
+The picture shows a real world example where a Kelvin NTC10K module measures temperature in a fridge which have its compressor controlled by a [Paris relay module](https://grodansparadis.github.io/can4vscp-paris/). The Paris [decision matrix](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_decision_matrix) is programmed to turn on the compressor when TurnOn events is received from the the zone/subzone programmed into the Kelvin NTC10K module sensor that measure the fridge temperature.
 
 So here TurnOff events are sent by the Kelvin 1-wire module when the temperature go below -22 degrees Celsius. This event is received by the Paris module and it turn of the relay that controls the fridge compressor. Continuous mode is activated so the TurnOff events are sent until the temperature reach -20 degrees Celsius. A function to protect against events not being delivered.
 

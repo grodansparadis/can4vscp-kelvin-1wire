@@ -1,11 +1,11 @@
 # CAN4VSCP Kelvin 1-wire module
 
 **Document reversion**: 1.0.0  2016-04-05 <br>
-Copyright © 2000-2018 [Paradise of the Frog AB](http://www.paradiseofthefrog.com), <[contact](mailto:akhe@paradiseofthefrog.com)>
+Copyright © 2000-2018 [Paradise of the Frog AB](http://www.grodansparadis.com), <[contact](mailto:akhe@grodansparadis.com)>
 
 ![Kelvin NTC10K](media/kelvin14.png ':size=600')
 
-This documentation is for the [Kelvin 1-wire module](http://www.grodansparadis.com/Kelvin1w/index.html). The module is available for international purchase from the [FrogShop](http://www.frogshop.se/index.php?route=product/product&path=59&product_id=113).
+This documentation is for the [Kelvin 1-wire module](https://github.com/grodansparadis/can4vscp-kelvin-1wire).
 
 - [Introduction](introduction.md)
 - [Getting Started](getting_started.md)
@@ -32,6 +32,6 @@ All boards produced by Paradise of the Frog AB are ROHS compliant.
 
 <center>
 <b>Paradise of the Frog AB</b> Brattbergavägen 17, 820 50 LOS, SWEDEN<br />
-<b>email:</b> <a href="info@grodansparadis.com">info@paradiseofthefrog.com</a> <b>phone:</b> +46 (0)8 40011835<br />
-<b>web:</b> <a href="http://www.grodansparadis.com">http://www.paradiseofthefrog.com</a><br>
+<b>email:</b> <a href="mailto:info@grodansparadis.com">info@grodansparadis.com</a> <b>phone:</b> +46 (0)8 40011835<br />
+<b>web:</b> <a href="http://www.grodansparadis.com">http://www.grodansparadis.com</a><br>
 </center>

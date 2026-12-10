@@ -46,7 +46,7 @@ All VSCP modules contains information of there own setup, manual, hardware versi
   * Binary release files is available [here](https://github.com/grodansparadis/can4vscp-kelvin-1wire/releases)
 
 ### MDF - Module Description File(s)
-  * [MDF file version: A Release date: 2020-05-15](http://www.eurosource.se/1wire_1.xml.xml)
+  * [MDF file version: A Release date: 2020-05-15](./mdf/1wire_1.xml)
 
 
 ### Support
