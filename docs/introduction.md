@@ -12,7 +12,7 @@ All VSCP modules contains information of there own setup, manual, hardware versi
 
 The module comes with a GUID (global unique id) and is programmed with a bootloader and VSCP module functionality that works right out of the box.
 
-You can control things with the module, such as intelligent relay control for heating and cooling that our [Paris module](http://www.grodansparadis.com/paris/paris.html) have, or set channel individual high and low alarm levels to safely monitor temperatures, possibly in remote locations.
+You can control things with the module, such as intelligent relay control for heating and cooling that our [Paris module](https://grodansparadis.github.io/can4vscp-paris/) have, or set channel individual high and low alarm levels to safely monitor temperatures, possibly in remote locations.
 
 <br>
 
@@ -22,6 +22,6 @@ You can control things with the module, such as intelligent relay control for he
 
 <center>
 <b>Paradise of the Frog AB</b> Brattbergavägen 17, 820 50 LOS, SWEDEN<br />
-<b>email:</b> <a href="info@grodansparadis.com">info@paradiseofthefrog.com</a> <b>phone:</b> +46 (0)8 40011835<br />
-<b>web:</b> <a href="http://www.grodansparadis.com">http://www.paradiseofthefrog.com</a><br>
+<b>email:</b> <a href="mailto:info@grodansparadis.com">info@grodansparadis.com</a> <b>phone:</b> +46 (0)8 40011835<br />
+<b>web:</b> <a href="http://www.grodansparadis.com">http://www.grodansparadis.com</a><br>
 </center>

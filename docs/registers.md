@@ -1,6 +1,6 @@
 # Registers
 
-All VSCP modules have a set of 8-bit registers defined to export it's functionality in a common way. Some of them (register 128-255) are predefined and the information in them are the same for all VSCP modules. See the [VSCP specification](http://www.vscp.org/docs/vscpspec/doku.php?id=register_abstraction_model) for a description of their content.
+All VSCP modules have a set of 8-bit registers defined to export it's functionality in a common way. Some of them (register 128-255) are predefined and the information in them are the same for all VSCP modules. See the [VSCP specification](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_register_abstraction_model) for a description of their content.
 
 The lower 128 register space is used for module specific registers. It is also here you find registers with which you configure your module. Also registers where you typically can read status information such as measurement data from the module is here.
 
@@ -69,7 +69,7 @@ Configure which data is reported here and how it is reported and the overall fun
 | 4 | Enable high alarm if set to one. |
 | 5 | Send **TurnOn/TurnOff** events instead of Alarm if set to one. |
 | 6 | Controls when **TurnOn/TurnOff** events will be sent if activated. <br><br>0 - **TurnOn** event is sent when low temperature is reached as set in low temperature alarm register (see [sub:Low-alarm-registers]). **TurnOff** event is sent when high temperature is reached as set in high temperature alarm register (see [sub:High-alarm-registers]).<br><br>1 - **TurnOff** event is sent when low temperature is reached as set in low temperature alarm register (see [sub:Low-alarm-registers]). **TurnOn** event is sent when high temperature is reached as set in high temperature alarm register (see [sub:High-alarm-registers]). <br><br>The hysteresis value (see [sub:Sensor-hysteresis-registers]) will effect **TurnOn/TurnOff** events The temperature must go above or below the hysteresis value before a new event will be sent out. |
-| 7 | If this bit is set sn Alarm events will be sent continuous with a one second interval until the alarm register is read or the temperature goes to a non alarm state (with hysteresis taken into account see [sub:Low-temperature-alarm](sub/low-temperature-alarm.md)). **TurnOn/TurnOff** events will not be affected by a cleared alarm register and will be sent until this bit is cleared or the temperature goes to a non alarm state (with hysteresis taken into account. |
+| 7 | If this bit is set sn Alarm events will be sent continuous with a one second interval until the alarm register is read or the temperature goes to a non alarm state (with hysteresis taken into account see [sub:Low-temperature-alarm](registers.md?id=low-alarm-registers)). **TurnOn/TurnOff** events will not be affected by a cleared alarm register and will be sent until this bit is cleared or the temperature goes to a non alarm state (with hysteresis taken into account. |
 
 ### Description of high control register bits
 
@@ -300,7 +300,7 @@ It is also possible to enter the ROM codes manually.
 
 The sensor search is the the most sensitive operation of the 1-wire protocol. If you have long cable lengths ( >5 meters) and/or bad cables and/or are in a bad environment. you may need to do the search several times to find the sensors on a channel. One way around this is to get the sensors ROM code and set it manually (search it with the sensor at a closer distance) and after that mount it on the long cable. [There is a paper here](https://www.maximintegrated.com/en/app-notes/index.mvp/id/148) discussing how to use long cable runs on 1-wire networks.
 
-A [CLASS1.INFORMATION, Type=37, Token activity event](http://www.vscp.org/docs/vscpspec/doku.php?id=class1.information#type_37_0x25_token_activity) is sent for each found device on the one wire bus is the corresponding bit in the upper half nibble is set.
+A [CLASS1.INFORMATION, Type=37, Token activity event](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.information?id=type37) is sent for each found device on the one wire bus is the corresponding bit in the upper half nibble is set.
 
 Will always read as zero.
 
@@ -314,10 +314,10 @@ Will always read as zero.
 | 1 | Channel 1 ROM code find is performed if the channel control register is written with this bit set. |
 | 2 | Channel 2 ROM code find is performed if the channel control register is written with this bit set. |
 | 3 | Channel 3 ROM code find is performed if the channel control register is written with this bit set. |
-| 4 | [CLASS1.INFORMATION, Type=37, Token activity](http://www.vscp.org/docs/vscpspec/doku.php?id=class1.information#type_37_0x25_token_activity) events are sent for all found devices on channel 0. Note that the event is sent for all found not only the two temperature sensors that when found are placed in the ROM code array if the corresponding low nibble bit also is set. |
-| 5 | [CLASS1.INFORMATION, Type=37, Token activity](http://www.vscp.org/docs/vscpspec/doku.php?id=class1.information#type_37_0x25_token_activity) events are sent for all found devices on channel 1. Note that the event is sent for all found not only the two temperature sensors that when found are placed in the ROM code array if the corresponding low nibble bit also is set. |
-| 6 | [CLASS1.INFORMATION, Type=37, Token activity](http://www.vscp.org/docs/vscpspec/doku.php?id=class1.information#type_37_0x25_token_activity) events are sent for all found devices on channel 2. Note that the event is sent for all found not only the two temperature sensors that when found are placed in the ROM code array if the corresponding low nibble bit also is set. |
-| 7 | [CLASS1.INFORMATION, Type=37, Token activity](http://www.vscp.org/docs/vscpspec/doku.php?id=class1.information#type_37_0x25_token_activity) events are sent for all found devices on channel 3. Note that the event is sent for all found not only the two temperature sensors that when found are placed in the ROM code array if the corresponding low nibble bit also is set. |
+| 4 | [CLASS1.INFORMATION, Type=37, Token activity](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.information?id=type37) events are sent for all found devices on channel 0. Note that the event is sent for all found not only the two temperature sensors that when found are placed in the ROM code array if the corresponding low nibble bit also is set. |
+| 5 | [CLASS1.INFORMATION, Type=37, Token activity](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.information?id=type37) events are sent for all found devices on channel 1. Note that the event is sent for all found not only the two temperature sensors that when found are placed in the ROM code array if the corresponding low nibble bit also is set. |
+| 6 | [CLASS1.INFORMATION, Type=37, Token activity](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.information?id=type37) events are sent for all found devices on channel 2. Note that the event is sent for all found not only the two temperature sensors that when found are placed in the ROM code array if the corresponding low nibble bit also is set. |
+| 7 | [CLASS1.INFORMATION, Type=37, Token activity](https://grodansparadis.github.io/vscp-doc-spec/#/./class1.information?id=type37) events are sent for all found devices on channel 3. Note that the event is sent for all found not only the two temperature sensors that when found are placed in the ROM code array if the corresponding low nibble bit also is set. |
 
 ### ROM code registers
 
@@ -413,6 +413,6 @@ Will always read as zero.
 
 <center>
 <b>Paradise of the Frog AB</b> Brattbergavägen 17, 820 50 LOS, SWEDEN<br />
-<b>email:</b> <a href="info@grodansparadis.com">info@paradiseofthefrog.com</a> <b>phone:</b> +46 (0)8 40011835<br />
-<b>web:</b> <a href="http://www.grodansparadis.com">http://www.paradiseofthefrog.com</a><br>
+<b>email:</b> <a href="mailto:info@grodansparadis.com">info@grodansparadis.com</a> <b>phone:</b> +46 (0)8 40011835<br />
+<b>web:</b> <a href="http://www.grodansparadis.com">http://www.grodansparadis.com</a><br>
 </center>

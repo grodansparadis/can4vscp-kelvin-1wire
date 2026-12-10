@@ -1,6 +1,6 @@
 # Updating the firmware
 
-New firmware is released from time to time for all our modules. We expect this to be true also for the Odessa module as it is an active project. The process of updating the firmware of the module is a simple one. Just follow the steps outlined in the [VSCP Works documentation](http://www.vscp.org/docs/vscpworks/doku.php?id=start).
+New firmware is released from time to time for all our modules. We expect this to be true also for the Odessa module as it is an active project. The process of updating the firmware of the module is a simple one. Just follow the steps outlined in the [VSCP Works documentation](https://grodansparadis.github.io/vscp-works-qt/).
 
 ## Where is the source for the firmware?
 
@@ -48,6 +48,6 @@ Your device should now be available with the same id as you entered previously.
 
 <center>
 <b>Paradise of the Frog AB</b> Brattbergavägen 17, 820 50 LOS, SWEDEN<br />
-<b>email:</b> <a href="info@grodansparadis.com">info@paradiseofthefrog.com</a> <b>phone:</b> +46 (0)8 40011835<br />
-<b>web:</b> <a href="http://www.grodansparadis.com">http://www.paradiseofthefrog.com</a><br>
+<b>email:</b> <a href="mailto:info@grodansparadis.com">info@grodansparadis.com</a> <b>phone:</b> +46 (0)8 40011835<br />
+<b>web:</b> <a href="http://www.grodansparadis.com">http://www.grodansparadis.com</a><br>
 </center>
