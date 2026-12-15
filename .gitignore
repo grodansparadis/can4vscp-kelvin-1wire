@@ -78,3 +78,6 @@ kelvin_1wire.X/nbproject
 *.d
 *.pre
 kicad/kelvin_1wire_B-backups/*
+
+# PDF manual made locally (docs tools/make-pdf.mjs)
+/docs/can4vscp-kelvin-1wire.pdf

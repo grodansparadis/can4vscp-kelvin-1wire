@@ -55,7 +55,9 @@ If you need support, please open an issue in the [GitHub repository](https://git
 ### Buy a ready made modules
 You can buy a ready made module from [Grodans Paradis](http://www.grodansparadis.com).
 
+## Manual as PDF
 
-
-
-
+The whole manual is available as a PDF:
+[can4vscp-kelvin-1wire.pdf](https://github.com/grodansparadis/can4vscp-kelvin-1wire/releases/download/docs-latest/can4vscp-kelvin-1wire.pdf) (latest, made from the docs on master).
+Every release includes the PDF manual of its own version, made by the
+**PDF manual** workflow; see [docs/tools/README.md](docs/tools/README.md).
